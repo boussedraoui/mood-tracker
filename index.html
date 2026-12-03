@@ -147,7 +147,7 @@
             <img src="./assets/1783351665167.png" class="web-gate-icon" alt="App Icon">
             <div class="web-gate-title">Daily Insights Mood Tracker</div>
             <div class="web-gate-text">Track your mood and daily activities. Download the full app on the App Store.</div>
-            <a href="https://www.apple.com" target="_blank" class="web-gate-btn">🍎 Download on App Store</a>
+            <a href="https://apps.apple.com/app/id6813158625" target="_blank" class="web-gate-btn">🍎 Download on App Store</a>
         </div>
     </div>
 
@@ -1192,9 +1192,9 @@ if (pLink) pLink.innerText = t.privacy_btn;
 
         shareBtn.onclick = () => {
             if (navigator.share) {
-                navigator.share({ title: 'Daily Insights Mood Tracker', url: 'https://www.apple.com' });
+                navigator.share({ title: 'Daily Insights Mood Tracker', url: 'https://apps.apple.com/app/id6813158625' });
             } else {
-                navigator.clipboard.writeText('https://www.apple.com').then(() => {
+                navigator.clipboard.writeText('https://apps.apple.com/app/id6813158625').then(() => {
                     var toast = document.createElement('div');
                     toast.innerText = alertMessages[currentLang].copied;
                     toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:bold;z-index:999999;opacity:0;transition:opacity 0.3s;pointer-events:none;';
