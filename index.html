@@ -1157,9 +1157,15 @@ if (pLink) pLink.innerText = t.privacy_btn;
             updateUIText(currentLang);
         };
 
-        subscribeBtn.onclick = () => {
-            if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers["iap-purchase"]) {
-                window.webkit.messageHandlers["iap-purchase"].postMessage({});
+                subscribeBtn.onclick = () => {
+            const productId = 'com.moodtracker.daily.premium.monthly';
+            const h = window.webkit && window.webkit.messageHandlers;
+            const bridge = h && (h["iap-purchase"] || h["iap"] || h["storekit"]);
+            if (bridge) {
+                bridge.postMessage({ action: 'purchase', productId: productId });
+                showToast('Opening App Store...');
+            } else {
+                showToast('StoreKit bridge missing');
             }
         };
 
