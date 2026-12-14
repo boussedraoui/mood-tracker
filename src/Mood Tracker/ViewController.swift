@@ -322,20 +322,22 @@ extension ViewController: WKScriptMessageHandler {
         if message.name == "push-token" {
             handleFCMToken()
         }
-        if message.name == "iap-purchase" {
+                if message.name == "iap-purchase" {
             StoreKitManager.shared.purchase { success in
-                let js = success
-                    ? "this.dispatchEvent(new CustomEvent('iap-purchase-result', { detail: 'success' }))"
-                    : "this.dispatchEvent(new CustomEvent('iap-purchase-result', { detail: 'failed' }))"
-                MoodTracker.webView.evaluateJavaScript(js)
+                let detail = success ? "success" : "failed"
+                let js = "document.dispatchEvent(new CustomEvent('iap-purchase-result', { detail: '\(detail)' }));"
+                DispatchQueue.main.async {
+                    MoodTracker.webView.evaluateJavaScript(js)
+                }
             }
         }
         if message.name == "iap-check" {
             StoreKitManager.shared.checkActiveSubscription { active in
-                let js = active
-                    ? "this.dispatchEvent(new CustomEvent('iap-status', { detail: 'active' }))"
-                    : "this.dispatchEvent(new CustomEvent('iap-status', { detail: 'inactive' }))"
-                MoodTracker.webView.evaluateJavaScript(js)
+                let detail = active ? "active" : "inactive"
+                let js = "document.dispatchEvent(new CustomEvent('iap-status', { detail: '\(detail)' }));"
+                DispatchQueue.main.async {
+                    MoodTracker.webView.evaluateJavaScript(js)
+                }
             }
         }
   }
