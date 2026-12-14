@@ -20,6 +20,10 @@ workflows:
         script: |
           cd src
           xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd src
+          agvtool new-version -all 4
       - name: Build iOS app
         script: |
           cd src
